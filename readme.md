@@ -64,18 +64,21 @@ flowchart TD
 
 ## 🗂️ Struktur Folder
 
+File media berikut disimpan secara lokal dan tidak dilacak oleh Git. Letakkan file
+dengan nama yang sesuai di folder proyek agar favicon dan musik latar berfungsi;
+foto Polaroid bersifat opsional.
+
 ```text
 .
 ├── index.html                         # Struktur dan konten utama website
 ├── styles.css                         # Tema, layout, dan animasi CSS
 ├── script.js                          # Interaksi, musik, countdown, dan canvas
-├── image.png                          # Favicon
-├── polaroid1.jpg                      # Opsional: foto galeri Polaroid 1
-├── polaroid2.jpeg                     # Opsional: foto galeri Polaroid 2
-├── polaroid3.jpg                      # Opsional: foto galeri Polaroid 3
-├── Sempurna (Acoustic Version).mp3    # Musik latar
+├── .gitignore                         # Mengecualikan file media lokal
 └── readme.md                          # Dokumentasi proyek
 ```
+
+Nama file media lokal yang digunakan: `image.png`, `polaroid1.jpg`,
+`polaroid2.jpeg`, `polaroid3.jpg`, dan `Sempurna (Acoustic Version).mp3`.
 
 ## 🚀 Cara Menjalankan
 
