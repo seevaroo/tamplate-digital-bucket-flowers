@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk [Nama Kekasih] ❤️</title>
+  <link rel="icon" href="image.png">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. INTRO OVERLAY (BLOOMING FLOWER) -->
+  <div id="intro-overlay">
+    <!-- Beautiful SVG outline of blooming rose -->
+    <svg class="intro-flower-svg" viewBox="0 0 100 100">
+      <path class="intro-flower-path" d="M50,15 
+               C55,25 65,25 60,35 
+               C55,45 65,55 50,55 
+               C35,55 45,45 40,35 
+               C35,25 45,25 50,15 Z 
+               M50,55 
+               C53,65 57,75 50,90 
+               M50,70 
+               C45,72 40,70 38,65 
+               M50,78 
+               C55,80 60,78 62,73" />
+      <!-- Left Leaf -->
+      <path class="intro-flower-path" d="M38,65 C30,62 25,65 28,72 C32,75 35,70 38,65 Z" fill="none" />
+      <!-- Right Leaf -->
+      <path class="intro-flower-path" d="M62,73 C70,70 75,73 72,80 C68,83 65,78 62,73 Z" fill="none" />
+      <!-- Inner Buds -->
+      <path class="intro-flower-path" d="M50,22 C53,28 47,34 50,40" fill="none" />
+      <path class="intro-flower-path" d="M50,22 C47,28 53,34 50,40" fill="none" />
+    </svg>
+    <div class="intro-text-cursive">Untuk [Nama Kekasih]</div>
+    <div class="intro-subtitle">Sebuah Buket Cinta Digital</div>
+    <div class="intro-hint">Ketuk Layar untuk Membuka ❤️</div>
+  </div>
+
+  <!-- 2. BACKGROUND CANVAS FOR FALLING PETALS -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- 3. MUSIC PLAYER (FLOATING DECK) -->
+  <div class="music-player-container">
+    <div class="vinyl-wrapper" id="music-vinyl">
+      <div class="vinyl-disc"></div>
+      <div class="vinyl-needle"></div>
+    </div>
+    <div class="music-info">
+      <span class="music-title">Sempurna (Acoustic Version)
+</span>
+      <span class="music-artist">Andra and The Backbone</span>
+    </div>
+    <div class="music-visualizer" id="visualizer">
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+    </div>
+    <!-- Hidden HTML5 Audio Element -->
+    <audio id="bg-audio" loop preload="auto">
+      <source src="Sempurna (Acoustic Version).mp3" type="audio/mp3">
+    </audio>
+  </div>
+
+  <!-- MAIN SCROLLABLE CONTENT -->
+  <div class="wrapper">
+    
+    <!-- 4. HERO SECTION -->
+    <header class="fade-in-section">
+      <h1 class="hero-title">Untuk [Nama Kekasih] ❤️</h1>
+      <p class="hero-subtitle">"Terima kasih sudah hadir dan menjadi bagian terindah dalam hidupku."</p>
+    </header>
+
+    <!-- 5. INTERACTIVE BOUQUET SECTION -->
+    <section class="bouquet-section fade-in-section">
+      <div class="bouquet-container">
+        <!-- Main Flower Bouquet SVG -->
+        <svg class="bouquet-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Gradients -->
+            <linearGradient id="grad-wrap-back" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E28F9E" />
+              <stop offset="100%" stop-color="#B36270" />
+            </linearGradient>
+            <linearGradient id="grad-wrap-front" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF9" />
+              <stop offset="50%" stop-color="#F9E2E6" />
+              <stop offset="100%" stop-color="#E0A899" />
+            </linearGradient>
+            <linearGradient id="grad-ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#AA7C11" />
+              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#F3E5AB" />
+            </linearGradient>
+            <linearGradient id="grad-gold-tulip" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFE680" />
+              <stop offset="100%" stop-color="#D4AF37" />
+            </linearGradient>
+            <linearGradient id="grad-pink-rose" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFA4B4" />
+              <stop offset="100%" stop-color="#E25B75" />
+            </linearGradient>
+            <linearGradient id="grad-peach" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD3B6" />
+              <stop offset="100%" stop-color="#FF8B94" />
+            </linearGradient>
+            <linearGradient id="grad-lavender" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#D6A3FB" />
+              <stop offset="100%" stop-color="#8949B5" />
+            </linearGradient>
+            <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity="0.15"/>
+            </filter>
+          </defs>
+
+          <!-- Back Paper wrapping -->
+          <path d="M120,220 L70,410 C70,410 110,430 200,430 C290,430 330,410 330,410 L280,220 Z" fill="url(#grad-wrap-back)" filter="url(#shadow)" />
+
+          <!-- Greenery Stems and Leaves inside Bouquet -->
+          <g id="stems-leaves">
+            <!-- Stem paths -->
+            <path d="M150,220 C140,160 110,130 110,130" stroke="#3D5A45" stroke-width="4" fill="none"/>
+            <path d="M180,220 C180,160 160,110 160,110" stroke="#3D5A45" stroke-width="4" fill="none"/>
+            <path d="M200,220 C200,150 200,90 200,90" stroke="#3D5A45" stroke-width="4" fill="none"/>
+            <path d="M220,220 C220,160 240,110 240,110" stroke="#3D5A45" stroke-width="4" fill="none"/>
+            <path d="M250,220 C260,160 290,130 290,130" stroke="#3D5A45" stroke-width="4" fill="none"/>
+            
+            <!-- Large leaves -->
+            <path d="M130,190 C100,170 80,190 100,210 C120,230 140,210 130,190 Z" fill="#4B6F54" filter="url(#shadow)"/>
+            <path d="M270,190 C300,170 320,190 300,210 C280,230 260,210 270,190 Z" fill="#4B6F54" filter="url(#shadow)"/>
+            <path d="M160,160 C140,130 130,150 150,170 C170,190 180,170 160,160 Z" fill="#5C8567" />
+            <path d="M240,160 C260,130 270,150 250,170 C230,190 220,170 240,160 Z" fill="#5C8567" />
+            <path d="M200,150 C180,110 220,110 200,150 Z" fill="#4B6F54" />
+          </g>
+
+          <!-- 5 INTERACTIVE FLOWERS -->
+          
+          <!-- Flower 4: Lavender (Top Left Back) -->
+          <g class="interactive-flower" data-id="lavender" id="fl-lavender">
+            <g class="floating-flower-anim">
+              <!-- Stem extension -->
+              <path d="M130,160 C125,115 110,85 110,85" stroke="#3D5A45" stroke-width="3" fill="none" />
+              <!-- Lavender Buds (stacked ellipses) -->
+              <g transform="translate(110, 85)">
+                <path d="M-8,-30 C-15,-60 15,-60 8,-30 Z" fill="url(#grad-lavender)" />
+                <ellipse cx="0" cy="-45" rx="6" ry="12" fill="url(#grad-lavender)" />
+                <ellipse cx="-8" cy="-35" rx="5" ry="10" fill="url(#grad-lavender)" transform="rotate(-15, -8, -35)" />
+                <ellipse cx="8" cy="-35" rx="5" ry="10" fill="url(#grad-lavender)" transform="rotate(15, 8, -35)" />
+                <ellipse cx="-7" cy="-20" rx="6" ry="11" fill="url(#grad-lavender)" transform="rotate(-25, -7, -20)" />
+                <ellipse cx="7" cy="-20" rx="6" ry="11" fill="url(#grad-lavender)" transform="rotate(25, 7, -20)" />
+                <ellipse cx="-8" cy="-5" rx="7" ry="11" fill="url(#grad-lavender)" transform="rotate(-10, -8, -5)" />
+                <ellipse cx="8" cy="-5" rx="7" ry="11" fill="url(#grad-lavender)" transform="rotate(10, 8, -5)" />
+                <ellipse cx="0" cy="8" rx="8" ry="12" fill="url(#grad-lavender)" />
+                <!-- Small sparkle circle -->
+                <circle cx="-2" cy="-25" r="2" fill="#FFF" opacity="0.6" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Flower 3: White Daisy (Mid Right Back) -->
+          <g class="interactive-flower" data-id="daisy" id="fl-daisy">
+            <g class="floating-flower-anim">
+              <path d="M270,180 C275,130 290,110 290,110" stroke="#3D5A45" stroke-width="3" fill="none"/>
+              <g transform="translate(290, 110)">
+                <!-- Petals (12 petals rotated) -->
+                <g fill="#FFFFFF" stroke="#EEE" stroke-width="0.5">
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(0)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(30)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(60)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(90)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(120)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(150)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(180)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(210)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(240)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(270)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(300)" />
+                  <path d="M0,0 C-5,-28 5,-28 0,0" transform="rotate(330)" />
+                </g>
+                <!-- Yellow Center -->
+                <circle cx="0" cy="0" r="10" fill="#FFC93C" stroke="#D4AF37" stroke-width="1" />
+                <circle cx="-2" cy="-3" r="2" fill="#FFE599" opacity="0.7" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Flower 2: Gold Tulip (Top Center Left) -->
+          <g class="interactive-flower" data-id="tulip" id="fl-tulip">
+            <g class="floating-flower-anim">
+              <path d="M170,180 C165,120 160,95 160,95" stroke="#3D5A45" stroke-width="3" fill="none"/>
+              <g transform="translate(160, 95)">
+                <!-- Leaf background of tulip -->
+                <path d="M-15,-25 C-30,-5 -5,15 0,25 C5,15 30,-5 15,-25 Z" fill="#4B6F54" opacity="0.3" />
+                <!-- Tulip Petals -->
+                <!-- Left petal -->
+                <path d="M-18,-20 C-22,10 0,25 0,25 C0,25 -20,5 -10,-15 Z" fill="url(#grad-gold-tulip)" />
+                <!-- Right petal -->
+                <path d="M18,-20 C22,10 0,25 0,25 C0,25 20,5 10,-15 Z" fill="url(#grad-gold-tulip)" />
+                <!-- Center petal -->
+                <path d="M-10,-22 C-15,-40 15,-40 10,-22 C5,-5 -5,-5 -10,-22 Z" fill="#D4AF37" />
+                <path d="M-12,-18 C-18,5 18,5 12,-18 C6,-5 -6,-5 -12,-18 Z" fill="url(#grad-gold-tulip)" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Flower 5: Peach Blossom (Center Right) -->
+          <g class="interactive-flower" data-id="peach" id="fl-peach">
+            <g class="floating-flower-anim">
+              <path d="M230,190 C235,140 240,115 240,115" stroke="#3D5A45" stroke-width="3" fill="none"/>
+              <g transform="translate(240, 115)">
+                <!-- 5 Round Petals -->
+                <g fill="url(#grad-peach)">
+                  <ellipse cx="0" cy="-14" rx="12" ry="14" />
+                  <ellipse cx="13" cy="-5" rx="14" ry="12" transform="rotate(20, 13, -5)" />
+                  <ellipse cx="8" cy="11" rx="12" ry="14" transform="rotate(40, 8, 11)" />
+                  <ellipse cx="-8" cy="11" rx="12" ry="14" transform="rotate(-40, -8, 11)" />
+                  <ellipse cx="-13" cy="-5" rx="14" ry="12" transform="rotate(-20, -13, -5)" />
+                </g>
+                <!-- Golden stamens in center -->
+                <circle cx="0" cy="0" r="4" fill="#E25B75" />
+                <path d="M0,0 L-4,-8 M0,0 L4,-8 M0,0 L-8,-3 M0,0 L8,-3 M0,0 L-6,6 M0,0 L6,6 M0,0 L0,9" stroke="#FFD3B6" stroke-width="1.2" />
+                <circle cx="-4" cy="-8" r="1.5" fill="#D4AF37" />
+                <circle cx="4" cy="-8" r="1.5" fill="#D4AF37" />
+                <circle cx="-8" cy="-3" r="1.5" fill="#D4AF37" />
+                <circle cx="8" cy="-3" r="1.5" fill="#D4AF37" />
+                <circle cx="-6" cy="6" r="1.5" fill="#D4AF37" />
+                <circle cx="6" cy="6" r="1.5" fill="#D4AF37" />
+                <circle cx="0" cy="9" r="1.5" fill="#D4AF37" />
+              </g>
+            </g>
+          </g>
+
+          
+          <g class="interactive-flower" data-id="rose" id="fl-rose">
+            <g class="floating-flower-anim">
+              <path d="M200,220 C200,160 200,135 200,135" stroke="#3D5A45" stroke-width="4.5" fill="none"/>
+              <g transform="translate(200, 135)">
+                
+                <path d="M-20,10 C-35,-10 -15,-20 0,0 C15,-20 35,-10 20,10 Z" fill="#3D5A45" />
+                
+                <circle cx="0" cy="0" r="30" fill="url(#grad-pink-rose)" filter="url(#shadow)" />
+                
+                
+                <path d="M-22,-12 C-26,-26 26,-26 22,-12 C15,5 -15,5 -22,-12 Z" fill="#E25B75" />
+                <path d="M-18,-8 C-22,-20 22,-20 18,-8 C12,5 -12,5 -18,-8 Z" fill="url(#grad-pink-rose)" />
+                <path d="M-15,-2 C-15,-15 15,-15 15,-2 C10,5 -10,5 -15,-2 Z" fill="#C43B55" />
+                <path d="M-10,2 C-10,-8 10,-8 10,2 C7,8 -7,8 -10,2 Z" fill="url(#grad-pink-rose)" />
+                
+                
+                <path d="M-5,1 C-5,-4 5,-4 5,1 C3,4 -3,4 -5,1 Z" fill="#90142B" />
+                
+                <ellipse cx="-6" cy="-12" rx="4" ry="2" fill="#FFF" opacity="0.4" transform="rotate(-15, -6, -12)" />
+              </g>
+            </g>
+          </g>
+
+          
+          
+          <path d="M70,410 C160,420 120,240 100,200 L180,240 C180,240 140,360 70,410 Z" fill="url(#grad-wrap-front)" filter="url(#shadow)" />
+          <!-- Right wrap flap -->
+          <path d="M330,410 C240,420 280,240 300,200 L220,240 C220,240 260,360 330,410 Z" fill="url(#grad-wrap-front)" filter="url(#shadow)" />
+          
+          <!-- Center Fold overlapping -->
+          <path d="M120,240 C170,260 230,260 280,240 C240,360 210,400 200,430 C190,400 160,360 120,240 Z" fill="url(#grad-wrap-front)" />
+          <!-- Gold borders for folds -->
+          <path d="M120,240 C170,260 230,260 280,240" stroke="url(#grad-ribbon)" stroke-width="2.5" fill="none" />
+          <path d="M100,200 L180,240" stroke="url(#grad-ribbon)" stroke-width="2.5" fill="none" />
+          <path d="M300,200 L220,240" stroke="url(#grad-ribbon)" stroke-width="2.5" fill="none" />
+
+          <!-- Ribbon Bow Tied (Gold) -->
+          <g id="ribbon-bow" transform="translate(200, 360)" filter="url(#shadow)">
+            <!-- Left loop -->
+            <path d="M0,0 C-40,-35 -55,10 0,0 Z" fill="url(#grad-ribbon)" />
+            <!-- Right loop -->
+            <path d="M0,0 C40,-35 55,10 0,0 Z" fill="url(#grad-ribbon)" />
+            
+            <!-- Ribbon tails -->
+            <!-- Left tail -->
+            <path d="M-5,2 C-20,30 -40,45 -35,55 C-35,55 -25,45 -10,25 Z" fill="url(#grad-ribbon)" />
+            <!-- Right tail -->
+            <path d="M5,2 C20,30 40,45 35,55 C35,55 25,45 10,25 Z" fill="url(#grad-ribbon)" />
+            
+            <!-- Ribbon center knot -->
+            <rect x="-10" y="-8" width="20" height="16" rx="6" fill="url(#grad-ribbon)" stroke="#AA7C11" stroke-width="1" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Message Card for the selected flower -->
+      <div class="flower-message-card">
+        <span class="message-flower-indicator" id="flower-indicator">Pilih Bunga</span>
+        <p class="message-text" id="flower-message">Ketuk salah satu bunga di dalam buket untuk membaca pesan romantis...</p>
+        <p class="hint-tap-flower" id="flower-hint">🌸 Sentuh bunganya 🌸</p>
+      </div>
+    </section>
+
+    <!-- 6. SECRET LOVE LETTER SECTION -->
+    <section class="letter-section fade-in-section">
+      <button class="btn-premium" id="open-envelope-btn">
+        Buka Pesan Rahasia 💌
+      </button>
+
+      <div class="envelope-wrapper" id="envelope-wrapper">
+        <div class="envelope" id="love-envelope">
+          <!-- Envelope Flap -->
+          <div class="envelope-flap"></div>
+          
+          <!-- Golden Wax Seal -->
+          <div class="wax-seal" id="wax-seal">❤️</div>
+          
+          <!-- The Love Letter Document -->
+          <div class="love-letter" id="love-letter">
+            <button class="letter-close-btn" id="close-letter-btn">✕</button>
+            <div class="letter-content">
+              <div class="letter-greeting">Hai [Nama Kekasih],</div>
+              <div class="letter-body">
+                Terima kasih sudah menjadi alasan aku tersenyum setiap hari. Kehadiranmu membuat hidupku lebih berwarna seperti bunga-bunga yang indah. Semoga kita selalu diberikan kebahagiaan, kesehatan, dan kesempatan untuk menciptakan lebih banyak kenangan bersama.
+                <br><br>
+                Aku sayang kamu. ❤️
+              </div>
+              <div class="letter-closing">Sayangku,</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RELATIONSHIP COUNTDOWN SECTION -->
+    <section class="countdown-section fade-in-section">
+      <h2 class="section-title">Hari-hari Indah Bersamamu</h2>
+      <div class="countdown-card">
+        
+        <div class="countdown-header">
+          <p style="font-size: 1rem; font-weight: 600; color: var(--color-text-dark); letter-spacing: 0.5px;">
+            Waktu yang Telah Kita Lalui Berdua
+          </p>
+          <button class="settings-btn" id="config-toggle-btn" title="Ubah Tanggal Jadian">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Hidden Settings Panel for modifying the anniversary date -->
+        <div class="settings-panel" id="settings-panel">
+          <label for="anniversary-input">Tanggal Awal Hubungan:</label>
+          <input type="date" id="anniversary-input" value="2025-12-2">
+        </div>
+
+        <div class="countdown-grid">
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-years">0</span>
+            <span class="countdown-label">Tahun</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-months">0</span>
+            <span class="countdown-label">Bulan</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-days">0</span>
+            <span class="countdown-label">Hari</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-hours">0</span>
+            <span class="countdown-label">Jam</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-minutes">0</span>
+            <span class="countdown-label">Menit</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-seconds">0</span>
+            <span class="countdown-label">Detik</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. POLAROID GALLERY SECTION -->
+    <section class="gallery-section fade-in-section">
+      <h2 class="section-title">Galeri Kenangan Indah</h2>
+      <div class="gallery-container">
+        <!-- Polaroid Card 1 -->
+        <div class="polaroid-card" onclick="openLightbox('', 'Kenangan 1')">
+          <div class="polaroid-image-wrapper">
+            <div class="photo-placeholder">
+              <span>📷</span>
+              <small>Tambahkan Foto 1</small>
+            </div>
+          </div>
+          <div class="polaroid-caption">Kenangan 1...</div>
+        </div>
+
+        <!-- Polaroid Card 2 -->
+        <div class="polaroid-card" onclick="openLightbox('', 'Kenangan 2')">
+          <div class="polaroid-image-wrapper">
+            <div class="photo-placeholder">
+              <span>📷</span>
+              <small>Tambahkan Foto 2</small>
+            </div>
+          </div>
+          <div class="polaroid-caption">Kenangan 2...</div>
+        </div>
+
+        <!-- Polaroid Card 3 -->
+        <div class="polaroid-card" onclick="openLightbox('', 'Kenangan 3')">
+          <div class="polaroid-image-wrapper">
+            <div class="photo-placeholder">
+              <span>📷</span>
+              <small>Tambahkan Foto 3</small>
+            </div>
+          </div>
+          <div class="polaroid-caption">Kenangan 3...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer decoration -->
+    <footer style="text-align: center; margin-top: 50px; color: var(--color-text-muted); font-size: 0.8rem; letter-spacing: 2px;">
+      Dibuat dengan cinta penuh oleh pasanganmu ❤️
+    </footer>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR POLAROIDS -->
+  <div id="lightbox-modal" onclick="closeLightbox()">
+    <div class="lightbox-content">
+      <div class="lightbox-image-polaroid" onclick="event.stopPropagation()">
+        <div id="lightbox-placeholder" class="photo-placeholder lightbox-placeholder">
+          <span>📷</span>
+          <small>Belum ada foto</small>
+        </div>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Zoomed Polaroid" hidden>
+        <div id="lightbox-caption" class="lightbox-caption">Caption</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
